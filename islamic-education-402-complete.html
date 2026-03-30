@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التربية الإسلامية – دين 402 | مملكة البحرين</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-l:#E8C97A;--gold-d:#8B6914;
+  --green:#1A5C3A;--green-l:#2A7A50;--green-m:#236845;
+  --cream:#F9F4E8;--cream-d:#EDE4CC;
+  --text:#1A1208;--text-m:#3D2E0A;
+  --white:#fff;--sh:rgba(26,12,8,.13);
+  --red:#B83232;--navy:#1A3A5C;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--green) 0%,#0E3D26 55%,#071F13 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(201,168,76,.13) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(201,168,76,.08) 0%,transparent 40%);}
+.geo{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='40 0 80 40 40 80 0 40' fill='%23C9A84C'/%3E%3C/svg%3E");background-size:80px 80px;}
+.hero-content{position:relative;z-index:2;text-align:center;padding:2rem;animation:fadeUp .9s ease both;}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold-l);font-size:.78rem;letter-spacing:.18em;padding:.38rem 1.4rem;border-radius:50px;margin-bottom:1.4rem;}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(2.4rem,7vw,4.6rem);color:var(--cream);line-height:1.2;margin-bottom:.4rem;}
+.hero h1 span{color:var(--gold);}
+.hero-sub{font-size:1rem;color:rgba(249,244,232,.7);margin-bottom:1.8rem;font-weight:300;}
+.hero-stats{display:flex;gap:1.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.2rem;}
+.stat .n{font-size:1.9rem;font-weight:900;color:var(--gold);display:block;}
+.stat .l{font-size:.76rem;color:rgba(249,244,232,.6);}
+.hero-btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:var(--text);padding:.9rem 2.6rem;border-radius:50px;font-weight:700;font-size:1rem;cursor:pointer;border:none;box-shadow:0 8px 30px rgba(201,168,76,.4);transition:transform .2s,box-shadow .2s;}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(201,168,76,.5);}
+
+/* TOP NAV */
+nav.topnav{background:var(--green);position:sticky;top:0;z-index:100;box-shadow:0 4px 20px var(--sh);display:flex;align-items:center;justify-content:center;gap:.35rem;padding:.65rem .8rem;flex-wrap:wrap;}
+.nb{background:transparent;border:1px solid rgba(201,168,76,.3);color:var(--cream);padding:.38rem .95rem;border-radius:50px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:.8rem;font-weight:600;transition:all .2s;}
+.nb:hover,.nb.active{background:var(--gold);color:var(--text);border-color:var(--gold);}
+
+/* SECTIONS */
+.sec{display:none;padding:3rem 1.5rem;max-width:1100px;margin:0 auto;animation:fadeUp .45s ease both;}
+.sec.active{display:block;}
+.sec-hd{text-align:center;margin-bottom:2.5rem;}
+.sec-icon{font-size:2.6rem;display:block;margin-bottom:.4rem;}
+.sec-title{font-family:'Amiri',serif;font-size:1.9rem;color:var(--green);margin-bottom:.35rem;}
+.divider{width:65px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-d));margin:.55rem auto;border-radius:2px;}
+.sec-desc{color:var(--text-m);font-size:.93rem;max-width:580px;margin:0 auto;line-height:1.7;}
+
+/* UNIT LABEL */
+.unit-label{display:inline-block;background:linear-gradient(135deg,var(--green),var(--green-m));color:var(--cream);font-size:.78rem;font-weight:700;padding:.3rem 1.1rem;border-radius:50px;letter-spacing:.08em;margin-bottom:.7rem;}
+
+/* SUB TABS */
+.stabs{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:2rem;justify-content:center;}
+.stab{background:var(--cream-d);border:none;padding:.45rem 1.2rem;border-radius:50px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:600;color:var(--text-m);transition:all .2s;}
+.stab:hover,.stab.active{background:var(--green);color:var(--cream);}
+.spanel{display:none;}.spanel.active{display:block;}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.2rem;}
+.card{background:var(--white);border-radius:14px;padding:1.5rem;box-shadow:0 3px 16px var(--sh);border-top:4px solid var(--gold);transition:transform .22s,box-shadow .22s;cursor:pointer;}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 32px rgba(26,92,58,.14);}
+.card-ic{font-size:1.8rem;margin-bottom:.55rem;}
+.card-title{font-size:1.05rem;font-weight:700;color:var(--green);margin-bottom:.45rem;font-family:'Amiri',serif;}
+.card-text{font-size:.85rem;color:#555;line-height:1.7;}
+.tag{display:inline-block;background:rgba(201,168,76,.15);color:var(--gold-d);font-size:.69rem;padding:.17rem .62rem;border-radius:50px;margin-top:.65rem;font-weight:700;}
+
+/* ACCORDION */
+.acc{margin-bottom:.85rem;border-radius:11px;overflow:hidden;box-shadow:0 2px 10px var(--sh);}
+.acc-btn{width:100%;background:var(--white);border:none;padding:1.05rem 1.35rem;text-align:right;font-family:'Cairo',sans-serif;font-size:.92rem;font-weight:700;color:var(--green);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:background .2s;}
+.acc-btn:hover{background:var(--cream);}
+.acc-btn.open{background:var(--green);color:var(--cream);}
+.acc-arrow{font-size:.72rem;transition:transform .3s;flex-shrink:0;}
+.acc-btn.open .acc-arrow{transform:rotate(180deg);}
+.acc-body{background:var(--cream);max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.acc-body.open{padding:1.35rem;max-height:3000px;}
+.acc-body ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.42rem;}
+.acc-body li{padding:.42rem .72rem;background:var(--white);border-radius:7px;font-size:.85rem;border-right:3px solid var(--gold);color:var(--text-m);}
+.acc-body p{font-size:.88rem;line-height:1.8;color:var(--text-m);}
+
+/* PILLARS */
+.pil-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:1.2rem;margin-bottom:2.2rem;}
+.pil{background:linear-gradient(135deg,var(--green),var(--green-m));border-radius:13px;padding:1.6rem 1.2rem;text-align:center;color:var(--cream);cursor:pointer;transition:transform .2s;}
+.pil:hover{transform:translateY(-4px);}
+.pil.gold{background:linear-gradient(135deg,var(--gold-d),#6B4E10);}
+.pil .num{font-size:2.1rem;font-weight:900;color:var(--gold);font-family:'Amiri',serif;}
+.pil.gold .num{color:var(--cream);}
+.pil .name{font-size:1rem;font-weight:700;margin:.35rem 0;}
+.pil .desc{font-size:.78rem;opacity:.75;line-height:1.5;}
+
+/* TIMELINE */
+.tl{position:relative;padding-right:2rem;}
+.tl::before{content:'';position:absolute;right:.52rem;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),var(--green));}
+.tl-item{position:relative;margin-bottom:1.6rem;padding-right:2rem;}
+.tl-dot{position:absolute;right:-.28rem;top:.38rem;width:12px;height:12px;background:var(--gold);border-radius:50%;border:2px solid var(--white);box-shadow:0 0 0 3px var(--gold-d);}
+.tl-card{background:var(--white);border-radius:11px;padding:1.05rem 1.35rem;box-shadow:0 3px 14px var(--sh);}
+.tl-year{font-size:.73rem;font-weight:700;color:var(--gold-d);margin-bottom:.22rem;}
+.tl-title{font-family:'Amiri',serif;font-size:1.1rem;color:var(--green);margin-bottom:.32rem;}
+.tl-text{font-size:.84rem;color:#555;line-height:1.6;}
+
+/* STORY */
+.story{background:linear-gradient(135deg,#fffdf5,var(--cream));border:2px solid var(--gold-l);border-radius:14px;padding:1.8rem;margin-bottom:1.4rem;position:relative;}
+.story::before{content:'"';position:absolute;top:-.4rem;right:1.3rem;font-size:4.5rem;color:var(--gold);opacity:.18;font-family:'Amiri',serif;line-height:1;}
+.story-title{font-family:'Amiri',serif;font-size:1.2rem;color:var(--green);margin-bottom:.7rem;}
+.story-text{font-size:.88rem;line-height:1.85;color:var(--text-m);}
+.story-moral{background:var(--green);color:var(--cream);border-radius:8px;padding:.65rem 1rem;margin-top:.9rem;font-size:.83rem;font-weight:600;}
+
+/* ETHICS */
+.eth-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.95rem;}
+.eth{background:var(--white);border-radius:12px;padding:1.3rem .9rem;text-align:center;box-shadow:0 3px 13px var(--sh);border-bottom:3px solid var(--gold);transition:transform .2s;cursor:pointer;}
+.eth:hover{transform:translateY(-4px);}
+.eth-ic{font-size:1.8rem;margin-bottom:.38rem;}
+.eth-name{font-weight:700;color:var(--green);font-size:.9rem;font-family:'Amiri',serif;}
+.eth-ref{font-size:.68rem;color:#888;margin-top:.22rem;line-height:1.4;}
+
+/* AYAH */
+.ayah-box{background:linear-gradient(135deg,var(--green),#0E3D26);border-radius:13px;padding:1.6rem;margin-bottom:1.2rem;color:var(--cream);text-align:center;position:relative;overflow:hidden;}
+.ayah-box::before{content:'﴿';position:absolute;right:.4rem;top:-.8rem;font-size:6.5rem;opacity:.06;color:var(--gold);font-family:'Amiri',serif;}
+.ayah-box.gold{background:linear-gradient(135deg,var(--gold-d),#6B4E10);}
+.ayah-text{font-family:'Amiri',serif;font-size:1.28rem;line-height:2;margin-bottom:.65rem;}
+.ayah-src{font-size:.76rem;color:var(--gold-l);font-weight:600;}
+.ayah-tafsir{font-size:.83rem;color:rgba(249,244,232,.82);margin-top:.5rem;line-height:1.7;text-align:right;}
+
+/* INFO BOX */
+.info-box{background:var(--white);border-radius:13px;padding:1.5rem;box-shadow:0 3px 16px var(--sh);margin-bottom:1.3rem;}
+.info-box h4{font-family:'Amiri',serif;font-size:1.1rem;color:var(--green);margin-bottom:.75rem;padding-bottom:.45rem;border-bottom:2px solid var(--cream-d);}
+.info-box p{font-size:.88rem;line-height:1.8;color:var(--text-m);}
+.info-box ul{list-style:none;margin-top:.6rem;}
+.info-box li{padding:.4rem 0;font-size:.87rem;color:var(--text-m);border-bottom:1px dashed var(--cream-d);display:flex;gap:.5rem;align-items:flex-start;}
+.info-box li::before{content:'◆';color:var(--gold);font-size:.48rem;margin-top:.42rem;flex-shrink:0;}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem;}
+
+/* HIGHLIGHT */
+.highlight{background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.05));border-right:4px solid var(--gold);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:1rem;font-size:.9rem;line-height:1.8;color:var(--text-m);font-family:'Amiri',serif;}
+
+/* QUIZ */
+.quiz-wrap{max-width:680px;margin:0 auto;}
+.qprog-bg{background:var(--cream-d);border-radius:50px;height:7px;margin-bottom:1.7rem;overflow:hidden;}
+.qprog{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:50px;transition:width .4s ease;}
+.qcard{background:var(--white);border-radius:18px;padding:2.1rem;box-shadow:0 8px 34px var(--sh);text-align:center;}
+.qnum{font-size:.76rem;color:var(--gold-d);font-weight:700;letter-spacing:.1em;margin-bottom:.85rem;}
+.qq{font-family:'Amiri',serif;font-size:1.35rem;color:var(--green);margin-bottom:1.7rem;line-height:1.5;}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+.qopt{background:var(--cream);border:2px solid var(--cream-d);border-radius:11px;padding:.85rem;cursor:pointer;font-family:'Cairo',sans-serif;font-size:.88rem;color:var(--text);transition:all .2s;}
+.qopt:hover{border-color:var(--gold);background:rgba(201,168,76,.08);}
+.qopt.correct{background:rgba(26,92,58,.12);border-color:var(--green);color:var(--green);font-weight:700;}
+.qopt.wrong{background:rgba(184,50,50,.08);border-color:var(--red);color:var(--red);}
+.qopt:disabled{cursor:default;}
+.qfb{margin-top:1.2rem;padding:.85rem;border-radius:9px;font-weight:600;font-size:.92rem;display:none;}
+.qfb.show{display:block;}
+.qfb.correct{background:rgba(26,92,58,.1);color:var(--green);}
+.qfb.wrong{background:rgba(184,50,50,.07);color:var(--red);}
+.qnext{margin-top:1.2rem;background:var(--green);color:var(--cream);border:none;padding:.82rem 2.1rem;border-radius:50px;font-family:'Cairo',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;display:none;transition:background .2s;}
+.qnext.show{display:inline-block;}
+.qnext:hover{background:var(--green-l);}
+.qresult{text-align:center;padding:2.4rem;background:var(--white);border-radius:18px;box-shadow:0 8px 34px var(--sh);display:none;}
+.qresult.show{display:block;}
+.res-emoji{font-size:3.4rem;margin-bottom:.75rem;}
+.res-score{font-size:3rem;font-weight:900;color:var(--gold);display:block;}
+.res-msg{font-family:'Amiri',serif;font-size:1.35rem;color:var(--green);margin:.38rem 0 1.2rem;}
+.qrestart{background:linear-gradient(135deg,var(--gold),var(--gold-d));color:var(--text);border:none;padding:.82rem 2.1rem;border-radius:50px;font-family:'Cairo',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:transform .2s;}
+.qrestart:hover{transform:scale(1.04);}
+
+/* MODAL */
+.modal-wrap{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;padding:1rem;}
+.modal-wrap.open{display:flex;}
+.modal{background:var(--white);border-radius:18px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;padding:2.2rem;position:relative;animation:fadeUp .3s ease both;}
+.modal-close{position:absolute;top:.9rem;left:.9rem;background:var(--cream-d);border:none;width:32px;height:32px;border-radius:50%;font-size:.95rem;cursor:pointer;}
+.modal h2{font-family:'Amiri',serif;font-size:1.55rem;color:var(--green);margin-bottom:1rem;}
+.modal p{font-size:.9rem;line-height:1.78;color:var(--text-m);margin-bottom:.8rem;}
+.modal ul{list-style:none;margin:.5rem 0;}
+.modal li{padding:.38rem 0;border-bottom:1px dashed var(--cream-d);font-size:.88rem;color:var(--text-m);display:flex;gap:.5rem;align-items:flex-start;}
+.modal li::before{content:'◆';color:var(--gold);font-size:.47rem;margin-top:.42rem;flex-shrink:0;}
+.modal h4{font-size:.82rem;font-weight:700;color:var(--gold-d);text-transform:uppercase;letter-spacing:.07em;margin:1rem 0 .5rem;}
+.modal .ayah-inline{background:linear-gradient(135deg,var(--green),#0E3D26);border-radius:9px;padding:.9rem 1.1rem;color:var(--cream);font-family:'Amiri',serif;font-size:1.05rem;text-align:center;margin:.7rem 0;}
+.modal .ayah-inline .src{font-size:.72rem;color:var(--gold-l);margin-top:.35rem;}
+
+/* SQ MODAL */
+.sq-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:600;align-items:center;justify-content:center;padding:1rem;}
+.sq-modal.open{display:flex;}
+.sq-inner{background:var(--white);border-radius:18px;max-width:580px;width:100%;padding:1.8rem;position:relative;max-height:90vh;overflow-y:auto;animation:fadeUp .3s ease both;}
+.sq-close{position:absolute;top:.85rem;left:.85rem;background:var(--cream-d);border:none;width:30px;height:30px;border-radius:50%;font-size:.9rem;cursor:pointer;}
+.sq-btn{display:inline-block;background:var(--green);color:var(--cream);border:none;padding:.6rem 1.7rem;border-radius:50px;font-family:'Cairo',sans-serif;font-size:.86rem;font-weight:700;cursor:pointer;margin-top:1.4rem;transition:background .2s;}
+.sq-btn:hover{background:var(--green-l);}
+
+/* FTABLE */
+.ftable{width:100%;border-collapse:collapse;margin-top:.9rem;font-size:.86rem;}
+.ftable th{background:var(--green);color:var(--cream);padding:.65rem .95rem;text-align:right;font-weight:700;}
+.ftable td{padding:.6rem .95rem;border-bottom:1px solid var(--cream-d);color:var(--text-m);}
+.ftable tr:nth-child(even) td{background:rgba(249,244,232,.6);}
+
+footer{background:var(--green);color:var(--cream);text-align:center;padding:1.7rem;margin-top:3rem;font-size:.81rem;opacity:.9;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){.qopts,.two-col,.three-col{grid-template-columns:1fr}.pil-grid{grid-template-columns:1fr 1fr}nav.topnav{gap:.22rem}.nb{font-size:.73rem;padding:.3rem .7rem}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="geo"></div>
+  <div class="hero-content">
+    <div class="badge">مملكة البحرين · وزارة التربية والتعليم</div>
+    <h1>التربية <span>الإسلامية</span></h1>
+    <p class="hero-sub">دين 402 – المرحلة الثانوية · النسخة الكاملة من الكتاب</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="n">٤</span><span class="l">وحدات</span></div>
+      <div class="stat"><span class="n">١٤</span><span class="l">درساً</span></div>
+      <div class="stat"><span class="n">٥٠+</span><span class="l">سؤال تفاعلي</span></div>
+      <div class="stat"><span class="n">١٠٠٪</span><span class="l">من الكتاب</span></div>
+    </div>
+    <button class="hero-btn" onclick="showSec('unit1')">ابدأ التعلم ✦</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="topnav">
+  <button class="nb" onclick="showSec('unit1')">الوحدة ١: نموذج الكمال</button>
+  <button class="nb" onclick="showSec('unit2')">الوحدة ٢: معاملة الناس</button>
+  <button class="nb" onclick="showSec('unit3')">الوحدة ٣: النبي الملهم</button>
+  <button class="nb" onclick="showSec('unit4')">الوحدة ٤: النبي الخاتم</button>
+  <button class="nb" onclick="showSec('ayat')">آيات وأحاديث</button>
+  <button class="nb" onclick="showSec('quiz')">🏆 الاختبار الشامل</button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     UNIT 1: نموذج الكمال البشري
+══════════════════════════════════════════ -->
+<div class="sec" id="unit1">
+  <div class="sec-hd">
+    <span class="unit-label">الوحدة الأولى</span>
+    <span class="sec-icon">🌟</span>
+    <h2 class="sec-title">النبي ﷺ نموذج الكمال البشري</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">السيرة النبوية – الشمائل – الخصائص – دلائل النبوة</p>
+  </div>
+
+  <div class="stabs">
+    <button class="stab active" onclick="showTab('unit1','seerah-intro')">السيرة ومقاصدها</button>
+    <button class="stab" onclick="showTab('unit1','shamail')">الشمائل</button>
+    <button class="stab" onclick="showTab('unit1','khasais')">الخصائص ودلائل النبوة</button>
+    <button class="stab" onclick="showTab('unit1','u1-quiz')">📝 اختبر نفسك</button>
+  </div>
+
+  <!-- SEERAH INTRO -->
+  <div class="spanel active" id="unit1-seerah-intro">
+    <div class="two-col" style="margin-bottom:1.5rem;">
+      <div class="info-box">
+        <h4>مفهوم السيرة النبوية</h4>
+        <p><strong>لغةً:</strong> السُّنَّة والطريقة والهيئة.</p>
+        <p style="margin-top:.5rem"><strong>اصطلاحاً:</strong> دراسة حياة النبي ﷺ والاطلاع على أخباره وأحواله وصفاته الخُلقية والخَلقية ودلائل نبوته، من قبل الولادة إلى الوفاة.</p>
+      </div>
+      <div class="info-box">
+        <h4>خصائص السيرة النبوية</h4>
+        <ul>
+          <li>الصحة والموثوقية – أصح سيرة لنبي مرسل</li>
+          <li>الوضوح – دُوِّنت مفصلة لا يعتريها غموض</li>
+          <li>الاستيعاب – حُفظت كل جزئياتها</li>
+          <li>الواقعية – عُرضت الأحداث كما وقعت</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-btn" onclick="toggleAcc(this)"><span>مصادر السيرة النبوية (٨ مصادر)</span><span class="acc-arrow">▼</span></button>
+      <div class="acc-body">
+        <ul>
+          <li>القرآن الكريم – أشار في آيات كثيرة لأحداث سيرية</li>
+          <li>كتب الحديث الصحيحة – الصحاح والسنن والمسانيد</li>
+          <li>كتب الشمائل – أوصاف النبي ﷺ وأخلاقه</li>
+          <li>كتب الخصائص – ما اختص به النبي ﷺ</li>
+          <li>كتب الدلائل – معجزات النبي ﷺ</li>
+          <li>كتب المغازي والسير – الغزوات والسرايا</li>
+          <li>كتب التراجم والتاريخ العام</li>
+          <li>كتب اللغة والأدب – الأشعار التي سجلت الأحداث</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-btn" onclick="toggleAcc(this)"><span>مقاصد دراسة السيرة النبوية (٥ مقاصد)</span><span class="acc-arrow">▼</span></button>
+      <div class="acc-body">
+        <ul>
+          <li>تحقيق محبة النبي ﷺ التي تقتضي التأسي والاقتداء</li>
+          <li>التطبيق الصحيح لشرع الله (السيرة هي البيان العملي للقرآن)</li>
+          <li>تعزيز الهوية والانتماء والشعور بالفخر</li>
+          <li>التعريف بالنبي ﷺ والإسلام في ظل التشويه</li>
+          <li>حل مشكلات العصر – السيرة نموذج سامٍ في كل عصر</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHAMAIL -->
+  <div class="spanel" id="unit1-shamail">
+    <div class="highlight">الشمائل لغةً: جمع شَمِيلة، وهي الخليقة والسجية والطبع. اصطلاحاً: ما ورد في وصف النبي ﷺ من صفات خَلقية وخُلقية.</div>
+
+    <div class="two-col" style="margin-bottom:1.5rem;">
+      <div class="info-box">
+        <h4>الشمائل الخَلقية – جسده الشريف</h4>
+        <ul>
+          <li>متوسط القامة إلى الطول أقرب</li>
+          <li>لونه أبيض مشرب بحمرة</li>
+          <li>وجهه جميل مستدير منير</li>
+          <li>شعره بين الاسترسال والجعودة</li>
+          <li>رائحته زكية طيبة</li>
+          <li>مات وليس في رأسه ولحيته عشرون شعرة بيضاء</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h4>كلامه وضحكه وبكاؤه ﷺ</h4>
+        <ul>
+          <li>كلامه مُفهِم واضح، لا يلحقه التباس</li>
+          <li>جمع بين البلاغة وعذوبة الكلمة</li>
+          <li>غالب ضحكه تبسماً</li>
+          <li>نهاية ضحكه أن تبدو نواجذه</li>
+          <li>بكاؤه بدمع ينهمل أو صوت يُسمع من صدره</li>
+          <li>أكثر بكائه من تأثره بكلام الله</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Amiri',serif;color:var(--green);font-size:1.3rem;margin-bottom:1.2rem;text-align:center;">الشمائل الخُلقية</h3>
+    <div class="cards">
+      <div class="card" onclick="openModal('shamail-rahmah')">
+        <div class="card-ic">💚</div>
+        <div class="card-title">رحمته ولطفه وسماحته</div>
+        <div class="card-text">﴿وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ﴾ رحمته شملت الإنسان والحيوان والجماد.</div>
+        <span class="tag">اضغط للتفاصيل</span>
+      </div>
+      <div class="card" onclick="openModal('shamail-karam')">
+        <div class="card-ic">🌸</div>
+        <div class="card-title">كرمه ونبل مشاعره</div>
+        <div class="card-text">كان يعطي عطاء من لا يخشى الفقر. وعطاؤه معنوي أيضاً: التشجيع والتصريح بالحب.</div>
+        <span class="tag">اضغط للتفاصيل</span>
+      </div>
+      <div class="card" onclick="openModal('shamail-hikmah')">
+        <div class="card-ic">⚖️</div>
+        <div class="card-title">حكمته ورويّته</div>
+        <div class="card-text">كان يزن تصرفاته في الحال والمآل. موقفه في الطائف أنموذج خالد على الحكمة.</div>
+        <span class="tag">اضغط للتفاصيل</span>
+      </div>
+    </div>
+
+    <div class="acc" style="margin-top:1.5rem;">
+      <button class="acc-btn" onclick="toggleAcc(this)"><span>الأثر الإيماني والتربوي لمعرفة الشمائل</span><span class="acc-arrow">▼</span></button>
+      <div class="acc-body">
+        <ul>
+          <li>الإيمان بتأييد الله لنبيه حتى في صورته الخَلقية</li>
+          <li>الإقرار بمنزلة النبي الرفيعة المتكاملة</li>
+          <li>إحياء الحب في النفوس تجاه النبي ﷺ</li>
+          <li>الاقتداء بأخلاق النبي ﷺ في حياتنا</li>
+          <li>رجاء مرافقة النبي ﷺ في الجنة</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- KHASAIS -->
+  <div class="spanel" id="unit1-khasais">
+    <div class="highlight">الخصائص النبوية: ما اختص الله به نبيه محمداً ﷺ من أمور دنيوية وأخروية لم تكن لغيره من الأنبياء.</div>
+
+    <div class="two-col" style="margin-bottom:1.5rem;">
+      <div class="info-box">
+        <h4>أمثلة على خصائص النبي ﷺ</h4>
+        <ul>
+          <li>إباحة الزواج بأكثر من أربع نساء</li>
+          <li>تحريم الصدقة عليه وعلى آله</li>
+          <li>وجوب الصلاة عليه عند ذكره</li>
+          <li>ما تركه صدقة ولا يورث</li>
+          <li>لواء الحمد بيده يوم القيامة</li>
+          <li>أول من يجوز على الصراط</li>
+          <li>أول من يقرع باب الجنة</li>
+          <li>أكثر الأنبياء تبعاً يوم القيامة</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h4>فوائد معرفة الخصائص النبوية</h4>
+        <ul>
+          <li>إبراز تشريف الله وتكريمه لنبيه</li>
+          <li>بيان ما يمكن الاقتداء به مما لا يمكن</li>
+          <li>إزالة الشبهات التي يوردها الطاعنون</li>
+        </ul>
+        <h4 style="margin-top:1rem">دلائل النبوة</h4>
+        <p>ما يؤيد الله به أنبياءه من الأمور الخارقة للعادة. أقسامها: ما كان قبل البعثة، وقت البعثة، وبعدها.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Amiri',serif;color:var(--green);font-size:1.2rem;margin-bottom:1.2rem;">أمثلة على دلائل النبوة</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="card-ic">🌴</div>
+        <div class="card-title">حنين الجذع إلى النبي ﷺ</div>
+        <div class="card-text">كان ﷺ يخطب إلى جذع نخلة، فلمّا صُنع له المنبر وتركه خار الجذع كخوار الثور حتى سمعه أهل المسجد حنيناً إلى النبي ﷺ.</div>
+        <span class="tag">معجزة حسية</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">🪨</div>
+        <div class="card-title">تسليم الحجر عليه ﷺ</div>
+        <div class="card-text">قال ﷺ: "إني لأعرف حجراً بمكة كان يسلّم عليّ قبل أن أُبعث، إني لأعرفه الآن".</div>
+        <span class="tag">معجزة حسية</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">📖</div>
+        <div class="card-title">القرآن الكريم – المعجزة الخالدة</div>
+        <div class="card-text">معجزة مستمرة إلى يوم القيامة. ﴿قُل لَئِنِ اجتَمَعَتِ الإِنسُ وَالجِنُّ عَلَى أَن يَأتُوا بِمِثلِ هَذَا القُرآنِ لَا يَأتُونَ بِمِثلِهِ﴾</div>
+        <span class="tag">معجزة دائمة</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- U1 QUIZ -->
+  <div class="spanel" id="unit1-u1-quiz">
+    <div id="sq-u1-wrap"></div>
+    <button class="sq-btn" onclick="startSQ('u1')">🎯 ابدأ اختبار الوحدة الأولى</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     UNIT 2: معاملة الناس
+══════════════════════════════════════════ -->
+<div class="sec" id="unit2">
+  <div class="sec-hd">
+    <span class="unit-label">الوحدة الثانية</span>
+    <span class="sec-icon">🤝</span>
+    <h2 class="sec-title">النبي ﷺ النموذج الأمثل في معاملة الناس</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">معاملته لأهل بيته – للصحابة – للأعداء والخصوم</p>
+  </div>
+
+  <div class="stabs">
+    <button class="stab active" onclick="showTab('unit2','family')">مع أهل البيت</button>
+    <button class="stab" onclick="showTab('unit2','sahaba')">مع الصحابة</button>
+    <button class="stab" onclick="showTab('unit2','enemies')">مع الأعداء</button>
+    <button class="stab" onclick="showTab('unit2','u2-quiz')">📝 اختبر نفسك</button>
+  </div>
+
+  <!-- FAMILY -->
+  <div class="spanel active" id="unit2-family">
+    <div class="highlight">البيت النبوي الشريف: بُني من الطين واللبن وجريد النخل، ويقع في الجهة الشرقية من المسجد النبوي.</div>
+
+    <h3 style="font-family:'Amiri',serif;color:var(--green);font-size:1.2rem;margin-bottom:1.2rem;">أزواج النبي ﷺ الإحدى عشرة</h3>
+    <div class="acc">
+      <button class="acc-btn" onclick="toggleAcc(this)"><span>أسماء أزواجه ﷺ وأصولهن</span><span class="acc-arrow">▼</span></button>
+      <div class="acc-body">
+        <ul>
+          <li>من قريش: خديجة بنت خويلد (أم أولاده)</li>
+          <li>من قريش: عائشة بنت أبي بكر</li>
+          <li>من قريش: حفصة بنت عمر</li>
+          <li>من قريش: أم حبيبة بنت أبي سفيان</li>
+          <li>من قريش: أم سلمة هند المخزومية</li>
+          <li>من قريش: سودة بنت زمعة</li>
+          <li>من غيرهم: زينب بنت جحش</li>
+          <li>من غيرهم: زينب بنت خزيمة</li>
+          <li>من غيرهم: ميمونة بنت الحارث</li>
+          <li>من غيرهم: جويرية بنت الحارث</li>
+          <li>من بني إسرائيل: صفية بنت حيي</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Amiri',serif;color:var(--green);font-size:1.2rem;margin:1.5rem 0 1.2rem;">أولاده وأسباطه ﷺ</h3>
+    <div class="two-col" style="margin-bottom:1.5rem;">
+      <div class="info-box">
+        <h4>أولاده ﷺ (كلهم من خديجة إلا إبراهيم)</h4>
+        <ul>
+          <li>الذكور: القاسم، عبدالله، إبراهيم (من مارية)</li>
+          <li>الإناث: زينب، رقية، أم كلثوم، فاطمة</li>
+          <li>الذكور توفوا في الصغر</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h4>أسباطه ﷺ (أحفاده)</h4>
+        <ul>
+          <li>من فاطمة وعلي: الحسن والحسين والمحسن وزينب وأم كلثوم</li>
+          <li>من زينب وأبي العاص: علي وأمامة</li>
+          <li>من رقية وعثمان: عبدالله</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Amiri',serif;color:var(--green);font-size:1.2rem;margin-bottom:1.2rem;">صور تعامله ﷺ مع أهل بيته</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="card-ic">💕</div>
+        <div class="card-title">رفقه ورحمته بزوجاته</div>
+        <div class="card-text">كان إذا أراد النوم لا يدخل حتى تستيقظ زوجته. يخرج رويداً لئلا يوقظها. يشاركها في أعمال البيت.</div>
+        <span class="tag">قدوة</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">🏠</div>
+        <div class="card-title">مشاركته في أعمال البيت</div>
+        <div class="card-text">قالت عائشة: "كان في مهنة أهله" – يقوم بيته، ويفلي ثوبه، ويحلب شاته، ويخدم نفسه.</div>
+        <span class="tag">تواضع</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">😊</div>
+        <div class="card-title">ملاطفته وممازحته</div>
+        <div class="card-text">سابق عائشة في المشي مرتين. استشار أم سلمة في صلح الحديبية وأخذ برأيها.</div>
+        <span class="tag">مودة</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">👨‍👧</div>
+        <div class="card-title">حبه لفاطمة وأحفاده</div>
+        <div class="card-text">كان إذا رأى فاطمة رحب بها وأجلسها. حمل الحسين على كتفه وهو يصلي وأطال السجود.</div>
+        <span class="tag">محبة</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">🤲</div>
+        <div class="card-title">معاملته للخدم</div>
+        <div class="card-text">ما ضرب خادماً له قط. قال أنس: "خدمته عشر سنين فما قال لي أف قط". أوصى بالخدم خيراً.</div>
+        <span class="tag">إنسانية</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAHABA -->
+  <div class="spanel" id="unit2-sahaba">
+    <div class="highlight">الصحابي: من لقي النبي ﷺ مؤمناً به ومات على الإسلام.</div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-ic">🤲</div>
+        <div class="card-title">تأدية حقوق الإسلام بينه وبين أصحابه</div>
+        <div class="card-text">كان يبدأ بالسلام، يتفقد أحوالهم، يعود مرضاهم، يتبع جنائزهم. قال ﷺ: "حق المسلم على المسلم ست".</div>
+      </div>
+      <div class="card">
+        <div class="card-ic">💬</div>
+        <div class="card-title">مشاورته لأصحابه</div>
+        <div class="card-text">قال أبو هريرة: "ما رأيت أحداً أكثر مشورة لأصحابه من رسول الله". أخذ برأي سلمان في حفر الخندق.</div>
+      </div>
+      <div class="card">
+        <div class="card-ic">💚</div>
+        <div class="card-title">مواساته ومشاركة أحزانهم</div>
+        <div class="card-text">لما جاء نعي جعفر قال: "اصنعوا لآل جعفر طعاماً". قال لمعاذ: "والله إني لأحبك يا معاذ".</div>
+      </div>
+      <div class="card">
+        <div class="card-ic">😄</div>
+        <div class="card-title">تواضعه ومزاحه مع أصحابه</div>
+        <div class="card-text">كان يخالطهم ويقول لأخ صغير: "يا أبا عمير، ما فعل النغير؟". في الفزع: سبق الناس وحيداً ثم رجع مطمئناً.</div>
+      </div>
+    </div>
+
+    <div class="story" style="margin-top:1.5rem;">
+      <div class="story-title">🐦 قصة: أبو عمير والنغير</div>
+      <div class="story-text">كان لأخ أنس بن مالك طائر صغير يُسمّى "النُّغير" يلعب به. مات الطائر ففرق الطفل الصغير. لمّا مر النبي ﷺ ورأى الطفل حزيناً لم يتجاهله، بل جلس إليه وقال بلطف وابتسامة: "يا أبا عُمَير، ما فعل النُّغَير؟". ابتسم الطفل وقد خُفِّف عنه بهذه الكلمة الحانية.</div>
+      <div class="story-moral">💡 الدرس: النبي ﷺ يُنزل الناس منازلهم. الصغير كالكبير في نظره ﷺ</div>
+    </div>
+  </div>
+
+  <!-- ENEMIES -->
+  <div class="spanel" id="unit2-enemies">
+    <div class="cards" style="margin-bottom:1.5rem;">
+      <div class="card">
+        <div class="card-ic">💛</div>
+        <div class="card-title">حرصه على هدايتهم</div>
+        <div class="card-text">﴿فَلَعَلَّكَ بَاخِعٌ نَفْسَكَ عَلَى آثَارِهِمْ﴾. حزن شديد لعدم إيمانهم. كان يتمنى هدايتهم أكثر من الانتقام.</div>
+      </div>
+      <div class="card">
+        <div class="card-ic">🌿</div>
+        <div class="card-title">صبره على أذاهم</div>
+        <div class="card-text">في الطائف رموه بالحجارة حتى أُدميت قدماه. عُرض عليه إطباق الجبلين. قال: "بل أرجو أن يُخرج الله من أصلابهم من يعبده".</div>
+      </div>
+      <div class="card">
+        <div class="card-ic">🕊️</div>
+        <div class="card-title">عفوه عنهم</div>
+        <div class="card-text">ما انتقم لنفسه قط. عاد المرأة التي كانت تؤذيه فأسلمت. عفا عن أهل مكة يوم الفتح جميعاً.</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Amiri',serif;color:var(--green);font-size:1.2rem;margin-bottom:1.2rem;">أثر معاملته الحسنة – قصص الإسلام</h3>
+    <div class="story">
+      <div class="story-title">⚔️ قصة: ثُمامة بن أُثَال</div>
+      <div class="story-text">أُسر ثمامة بن أثال سيد اليمامة وهو من أشد أعداء الإسلام. ربطه الصحابة في المسجد. كان النبي ﷺ يمر به كل يوم ويسأل عن حاله ويأمر بإطعامه. بعد ثلاثة أيام أُطلق سراحه دون مقابل. ذهب ثمامة وتوضأ وعاد يُعلن إسلامه قائلاً: "والله ما كان على وجه الأرض وجه أبغض إليّ من وجهك، فأصبح وجهك أحب الوجوه إليّ".</div>
+      <div class="story-moral">💡 الدرس: الكرم والعفو أعظم سلاح في الدعوة. الإحسان يذيب القلوب القاسية</div>
+    </div>
+    <div class="story">
+      <div class="story-title">🏔️ قصة: موقف الطائف</div>
+      <div class="story-text">ذهب النبي ﷺ إلى الطائف بعد عام الحزن يطلب النصرة والدعوة. أهانه أهلها وأغروا به سفهاءهم يرمونه بالحجارة حتى أُدميت قدماه وامتلأت نعلاه دماً. جلس وحيداً ينظف جرحه ويدعو: "اللهم إليك أشكو ضعف قوتي... اللهم اهد قومي فإنهم لا يعلمون". جاءه ملك الجبال يعرض إطباق الجبلين عليهم فقال: "لا، لعل الله أن يُخرج من أصلابهم من يعبده".</div>
+      <div class="story-moral">💡 الدرس: التفاؤل بالمستقبل ورحمة حتى الأعداء هو منهج النبي ﷺ</div>
+    </div>
+  </div>
+
+  <!-- U2 QUIZ -->
+  <div class="spanel" id="unit2-u2-quiz">
+    <div id="sq-u2-wrap"></div>
+    <button class="sq-btn" onclick="startSQ('u2')">🎯 ابدأ اختبار الوحدة الثانية</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     UNIT 3: النبي الملهم
+══════════════════════════════════════════ -->
+<div class="sec" id="unit3">
+  <div class="sec-hd">
+    <span class="unit-label">الوحدة الثالثة</span>
+    <span class="sec-icon">💡</span>
+    <h2 class="sec-title">النبي الملهم ﷺ</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">القيادة النبوية – التعليم النبوي – الدعوة النبوية – إنسانية النبي ﷺ</p>
+  </div>
+
+  <div class="stabs">
+    <button class="stab active" onclick="showTab('unit3','qiyada')">القيادة النبوية</button>
+    <button class="stab" onclick="showTab('unit3','taleem')">التعليم النبوي</button>
+    <button class="stab" onclick="showTab('unit3','dawah')">الدعوة النبوية</button>
+    <button class="stab" onclick="showTab('unit3','insaniya')">إنسانية النبي ﷺ</button>
+    <button class="stab" onclick="showTab('unit3','u3-quiz')">📝 اختبر نفسك</button>
+  </div>
+
+  <!-- QIYADA -->
+  <div class="spanel active" id="unit3-qiyada">
+    <div class="two-col" style="margin-bottom:1.5rem;">
+      <div class="info-box">
+        <h4>مفهوم القيادة</h4>
+        <p><strong>لغةً:</strong> مصدر قاد، نقيض السوق.</p>
+        <p style="margin-top:.5rem"><strong>اصطلاحاً:</strong> القدرة على التأثير في الآخرين وتحفيزهم وتوجيه سلوكهم لتحقيق أهداف مشتركة.</p>
+      </div>
+      <div class="info-box">
+        <h4>أهمية القيادة في الإسلام</h4>
+        <ul>
+          <li>القيادة العامة ضرورة اجتماعية</li>
+          <li>في السفر: يستحب للثلاثة تأمير أحدهم</li>
+          <li>في الحرب: القائد من أهم عوامل النصر</li>
+          <li>"من خلع يداً من طاعة لقي الله بلا حجة"</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Amiri',serif;color:var(--green);font-size:1.2rem;margin-bottom:1.2rem;text-align:center;">صفات النبي ﷺ القيادية</h3>
+    <div class="eth-grid">
+      <div class="eth" onclick="openModal('qiyada-sidq')"><div class="eth-ic">✅</div><div class="eth-name">الصدق</div><div class="eth-ref">لُقِّب بالأمين قبل البعثة</div></div>
+      <div class="eth" onclick="openModal('qiyada-amanah')"><div class="eth-ic">🛡️</div><div class="eth-name">الأمانة</div><div class="eth-ref">أدّى الأمانات لأهلها</div></div>
+      <div class="eth" onclick="openModal('qiyada-hikmah')"><div class="eth-ic">⚖️</div><div class="eth-name">الحكمة</div><div class="eth-ref">الشدة واللين في موضعهما</div></div>
+      <div class="eth" onclick="openModal('qiyada-shajaa')"><div class="eth-ic">⚔️</div><div class="eth-name">الشجاعة</div><div class="eth-ref">أشجع الناس في المعارك</div></div>
+      <div class="eth" onclick="openModal('qiyada-tawadu')"><div class="eth-ic">🙏</div><div class="eth-name">التواضع</div><div class="eth-ref">يرقع ثوبه ويحلب شاته</div></div>
+    </div>
+  </div>
+
+  <!-- TALEEM -->
+  <div class="spanel" id="unit3-taleem">
+    <div class="two-col" style="margin-bottom:1.5rem;">
+      <div class="info-box">
+        <h4>سمات التعليم النبوي</h4>
+        <ul>
+          <li>الاعتدال: "إن لكل عمل شرة ولكل شرة فترة"</li>
+          <li>التدرج في تعليم الأحكام</li>
+          <li>مراعاة الفروق الفردية بين المتعلمين</li>
+          <li>الإيجاز والتركيز على ما ينفع</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h4>مثال على التدرج: حديث معاذ</h4>
+        <p>حين بعث معاذاً إلى اليمن قال: "ادعهم إلى شهادة أن لا إله إلا الله. فإن أجابوا فأعلمهم أن الله افترض عليهم خمس صلوات. فإن أجابوا فأعلمهم أن الله افترض عليهم زكاة". تدرج واضح في التعليم.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Amiri',serif;color:var(--green);font-size:1.2rem;margin-bottom:1.2rem;text-align:center;">أساليب التعليم النبوي (٥ أساليب)</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="card-ic">💬</div>
+        <div class="card-title">الحوار والسؤال</div>
+        <div class="card-text">في حجة الوداع: "أتدرون أي يوم هذا؟ أي شهر هذا؟ أي بلد هذا؟" لجذب الانتباه قبل إعلان الحكم.</div>
+        <span class="tag">أسلوب</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">🧩</div>
+        <div class="card-title">الألغاز والأحاجي</div>
+        <div class="card-text">"إن من الشجر شجرة لا يسقط ورقها وهي مثل المسلم". قال الصحابة: "ما هي؟" قال: "النخلة".</div>
+        <span class="tag">أسلوب</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">🌿</div>
+        <div class="card-title">ضرب الأمثال</div>
+        <div class="card-text">"ما أنا في الدنيا إلا كراكب استظل تحت شجرة ثم راح وتركها". صورة بليغة عن زوال الدنيا.</div>
+        <span class="tag">أسلوب</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">🧠</div>
+        <div class="card-title">الإقناع العقلي</div>
+        <div class="card-text">جاءه شاب يستأذن في الزنا فقال: "أتحبه لأمك؟ لأختك؟ لعمتك؟" كل مرة يقول لا. قال: "فالناس كذلك".</div>
+        <span class="tag">أسلوب</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">📚</div>
+        <div class="card-title">القصة وأخبار الماضين</div>
+        <div class="card-text">قصة صاحب الراحلة في المفازة، وقصص الأنبياء. يستخدمها لتثبيت المعاني في القلوب.</div>
+        <span class="tag">أسلوب</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAWAH -->
+  <div class="spanel" id="unit3-dawah">
+    <div class="two-col" style="margin-bottom:1.5rem;">
+      <div class="info-box">
+        <h4>مفهوم الدعوة</h4>
+        <p>اصطلاحاً: دعوة الناس إلى الإسلام والدخول فيه.</p>
+        <h4 style="margin-top:.8rem">صفات النبي الدعوية</h4>
+        <ul>
+          <li>الحكمة: وضع الأمور في مواضعها</li>
+          <li>الموعظة الحسنة: القول الذي يلين القلب</li>
+          <li>المجادلة بالتي هي أحسن: باللطف والرفق</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h4>مراحل الدعوة النبوية</h4>
+        <ul>
+          <li>الدعوة السرية – ٣ سنوات</li>
+          <li>الدعوة الجهرية – بعد ﴿وَأَنذِر عَشِيرَتَكَ﴾</li>
+          <li>الهجرة إلى الحبشة – مرتين</li>
+          <li>العرض على القبائل في المواسم</li>
+          <li>بعث الرسل والرسائل لملوك العالم</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h4>بعث الرسائل لملوك العالم</h4>
+      <ul>
+        <li>دحية الكلبي → هرقل ملك الروم</li>
+        <li>حاطب بن أبي بلتعة → المقوقس ملك مصر</li>
+        <li>العلاء بن الحضرمي → المنذر بن ساوى ملك البحرين</li>
+        <li>رسائل إلى كسرى الفرس والنجاشي ملك الحبشة</li>
+      </ul>
+    </div>
+
+    <div class="acc">
+      <button class="acc-btn" onclick="toggleAcc(this)"><span>تضحيات النبي ﷺ في الدعوة</span><span class="acc-arrow">▼</span></button>
+      <div class="acc-body">
+        <ul>
+          <li>الصبر على الأذى ١٣ سنة في مكة</li>
+          <li>تحمل الحصار الاقتصادي ٣ سنوات في شعب أبي طالب</li>
+          <li>صبر الطائف وما لقيه من أهانة ورمي بالحجارة</li>
+          <li>قال ﷺ: "ما أوذي نبي مثل ما أوذيت"</li>
+          <li>إيثار هداية الناس على نفسه في كل موقف</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSANIYA -->
+  <div class="spanel" id="unit3-insaniya">
+    <div class="cards" style="margin-bottom:1.5rem;">
+      <div class="card">
+        <div class="card-ic">🕊️</div>
+        <div class="card-title">تخفيف التكاليف عن الأمة</div>
+        <div class="card-text">الصلاة فرضت خمسين ثم خُففت إلى خمس. الحج: حين قيل أكل عام؟ قال: "لو قلت نعم لوجبت". قالت عائشة: "ما خُيّر بين أمرين إلا أخذ أيسرهما".</div>
+        <span class="tag">رحمة بالأمة</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">💝</div>
+        <div class="card-title">مع ضعفاء الأمة</div>
+        <div class="card-text">الرفع من شأنهم، تفقدهم والسؤال عنهم. قصة الأسود الذي كان يقم المسجد – سأل عنه حين غاب ثم زاره في مرضه.</div>
+        <span class="tag">إنسانية</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">👶</div>
+        <div class="card-title">مع الأطفال</div>
+        <div class="card-text">يحملهم ويصبر على أذاهم. يخفف الصلاة إذا سمع بكاء طفل. يحزن لفقدانهم. قصة إبراهيم ابنه.</div>
+        <span class="tag">حنان</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">🌍</div>
+        <div class="card-title">مع غير المسلمين</div>
+        <div class="card-text">في السلم: ضمن لهم حريتهم الدينية. "من ظلم معاهداً فأنا حجيجه". في الحرب: نهى عن قتل النساء والأطفال والشيوخ.</div>
+        <span class="tag">عدل</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">🐪</div>
+        <div class="card-title">مع الحيوانات</div>
+        <div class="card-text">نهى أن تجعل الحيوانات هدفاً للرماية. نهى عن قتل الحيوان لغير منفعة. "في كل كبد رطبة أجر". قصة الجمل الذي بكى لرؤيته.</div>
+        <span class="tag">رحمة</span>
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:.5rem">"ادخاره أعظم دعواته لأمته: قال ﷺ: إني اختبأت دعوتي شفاعةً لأمتي يوم القيامة"</div>
+  </div>
+
+  <!-- U3 QUIZ -->
+  <div class="spanel" id="unit3-u3-quiz">
+    <div id="sq-u3-wrap"></div>
+    <button class="sq-btn" onclick="startSQ('u3')">🎯 ابدأ اختبار الوحدة الثالثة</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     UNIT 4: النبي الخاتم
+══════════════════════════════════════════ -->
+<div class="sec" id="unit4">
+  <div class="sec-hd">
+    <span class="unit-label">الوحدة الرابعة</span>
+    <span class="sec-icon">🌙</span>
+    <h2 class="sec-title">النبي الخاتم ﷺ</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">سورة الفتح – إكمال الدين – مرض النبي ووفاته – وصاياه – حقوقه على الأمة</p>
+  </div>
+
+  <div class="stabs">
+    <button class="stab active" onclick="showTab('unit4','alfath')">سورة الفتح</button>
+    <button class="stab" onclick="showTab('unit4','wafah')">حجة الوداع والوفاة</button>
+    <button class="stab" onclick="showTab('unit4','wasaya')">وصايا النبي ﷺ</button>
+    <button class="stab" onclick="showTab('unit4','huquq')">حقوق النبي ﷺ</button>
+    <button class="stab" onclick="showTab('unit4','u4-quiz')">📝 اختبر نفسك</button>
+  </div>
+
+  <!-- AL-FATH -->
+  <div class="spanel active" id="unit4-alfath">
+    <div class="ayah-box">
+      <div class="ayah-text">﴿هُوَ الَّذِي أَرسَلَ رَسُولَهُ بِالهُدَى وَدِينِ الحَقِّ لِيُظهِرَهُ عَلَى الدِّينِ كُلِّهِ وَكَفَى بِاللَّهِ شَهِيدًا﴾</div>
+      <div class="ayah-src">سورة الفتح: 28</div>
+      <div class="ayah-tafsir">الله أرسل رسوله بالقرآن الكريم وشريعة الإسلام ليُعلي هذا الدين على سائر الأديان – وهذا وعد إلهي.</div>
+    </div>
+    <div class="ayah-box gold" style="margin-top:1.2rem;">
+      <div class="ayah-text">﴿مُحَمَّدٌ رَّسُولُ اللَّهِ ۚ وَالَّذِينَ مَعَهُ أَشِدَّاءُ عَلَى الكُفَّارِ رُحَمَاءُ بَينَهُم﴾</div>
+      <div class="ayah-src">سورة الفتح: 29</div>
+      <div class="ayah-tafsir">وصف الله الصحابة الكرام: أشداء أمام الأعداء، رحماء في ما بينهم – هذا هو التوازن الإسلامي.</div>
+    </div>
+
+    <div class="two-col" style="margin-top:1.5rem;">
+      <div class="info-box">
+        <h4>معاني المفردات</h4>
+        <ul>
+          <li><strong>للهدى:</strong> على جميع الأديان المخالفة</li>
+          <li><strong>سيماهم:</strong> علامتهم</li>
+          <li><strong>كزرع أخرج شطأه:</strong> صغير النبات</li>
+          <li><strong>فآزره:</strong> قواه وأعانه</li>
+          <li><strong>فاستغلظ:</strong> شب وطال وقوي</li>
+          <li><strong>على سوقه:</strong> على أصوله</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h4>ما ترشد إليه الآيات</h4>
+        <ul>
+          <li>وعد الله بتعاقب الفتوحات للإسلام</li>
+          <li>الثناء على الرسول ﷺ وصحابته</li>
+          <li>صفات الصحابة الكرام: الشدة والرحمة</li>
+          <li>تشبيه الصحابة بالزرع ينمو ويشتد</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WAFAH -->
+  <div class="spanel" id="unit4-wafah">
+    <div class="info-box" style="margin-bottom:1.3rem;">
+      <h4>حجة الوداع – السنة العاشرة هـ</h4>
+      <ul>
+        <li>حضر معه نحو مائة ألف من الصحابة</li>
+        <li>قال في خطبته: "لعلي لا ألقاكم بعد عامي هذا"</li>
+        <li>نزلت: ﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ﴾ فبكى عمر رضي الله عنه</li>
+        <li>قال ﷺ: "قد تركتكم على البيضاء، ليلها كنهارها"</li>
+      </ul>
+    </div>
+    <div class="ayah-box">
+      <div class="ayah-text">﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي وَرَضِيتُ لَكُمُ الإِسْلَامَ دِيناً﴾</div>
+      <div class="ayah-src">سورة المائدة: 3 – نزلت يوم عرفة في حجة الوداع</div>
+    </div>
+
+    <div class="tl" style="margin-top:2rem;">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-year">صفر السنة ١١ هـ – بداية المرض</div>
+        <div class="tl-title">ابتداء مرض النبي ﷺ</div>
+        <div class="tl-text">ابتدأ المرض في بيت ميمونة. اشتد به فاستأذن زوجاته أن يمرض في بيت عائشة رضي الله عنها.</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-year">أيام المرض</div>
+        <div class="tl-title">شدة المرض</div>
+        <div class="tl-text">خرج ورجلاه تخطان في الأرض من شدة المرض. كان يصلي بالناس جالساً. وصّى بالصلاة في آخر أيامه.</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-year">يوم الاثنين ١٢ ربيع الأول ١١ هـ</div>
+        <div class="tl-title">وفاته ﷺ</div>
+        <div class="tl-text">في بيت عائشة، ورأسه على صدرها. آخر كلماته: "الرفيق الأعلى". قالت عائشة: "توفي وهو مسنود إلى صدري وسمعته يقول: اللهم اغفر لي وارحمني وألحقني بالرفيق الأعلى".</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-year">موقف الصحابة</div>
+        <div class="tl-title">خطبة أبي بكر الصديق</div>
+        <div class="tl-text">قال عمر: "من قال إن محمداً مات قتلته". فخطب أبو بكر: "من كان يعبد محمداً فإن محمداً قد مات. ومن كان يعبد الله فإن الله حي لا يموت". فأفاق الناس وكأن عمر لم يسمع الآية من قبل.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- WASAYA -->
+  <div class="spanel" id="unit4-wasaya">
+    <div class="highlight">الوصية: ما يعهد به الإنسان إلى غيره ليفعله بعد موته. وصايا النبي ﷺ منهج متكامل للحياة.</div>
+
+    <div class="cards">
+      <div class="card"><div class="card-ic">🕌</div><div class="card-title">الوصية بالصلاة</div><div class="card-text">آخر كلام النبي ﷺ في مرضه: "الصلاة الصلاة، وما ملكت أيمانكم". أول وصاياه وآخرها: أقيموا الصلاة.</div><span class="tag">أهم الوصايا</span></div>
+      <div class="card"><div class="card-ic">📖</div><div class="card-title">الاعتصام بالكتاب والسنة</div><div class="card-text">"تركت فيكم أمرين لن تضلوا ما تمسكتم بهما: كتاب الله وسنتي". هما الحبل المتين والضياء المبين.</div><span class="tag">عصمة</span></div>
+      <div class="card"><div class="card-ic">👨‍👩‍👧</div><div class="card-title">الوصية بآل البيت</div><div class="card-text">"أذكركم الله في أهل بيتي" – ثلاث مرات تكراراً. توجيه بالاحترام والمحبة لأهل بيته الكرام.</div><span class="tag">وصية</span></div>
+      <div class="card"><div class="card-ic">🤝</div><div class="card-title">الوصية بالأنصار</div><div class="card-text">"أوصيكم بالأنصار فإنهم كرشي وعيبتي". تقدير وفاء الأنصار ووصية بالوفاء لهم.</div><span class="tag">وفاء</span></div>
+      <div class="card"><div class="card-ic">👩</div><div class="card-title">الوصية بالنساء</div><div class="card-text">"استوصوا بالنساء خيراً". حق المرأة في العدل والإنصاف والرعاية الكريمة.</div><span class="tag">حقوق</span></div>
+      <div class="card"><div class="card-ic">🏠</div><div class="card-title">الوصية بالجار</div><div class="card-text">"ما زال جبريل يوصيني بالجار حتى ظننت أنه سيورثه". حق الجار عظيم في الإسلام.</div><span class="tag">اجتماع</span></div>
+      <div class="card"><div class="card-ic">👥</div><div class="card-title">الوصية بالخدم</div><div class="card-text">"إخوانكم خولكم، جعلهم الله تحت أيديكم. فمن كان أخوه تحت يده فليطعمه مما يأكل".</div><span class="tag">إنسانية</span></div>
+      <div class="card"><div class="card-ic">🌙</div><div class="card-title">الوصية ببعض العبادات</div><div class="card-text">صيام ثلاثة أيام من كل شهر، صلاة الضحى، الوتر قبل النوم – سنن يداوم عليها المؤمن.</div><span class="tag">عبادة</span></div>
+      <div class="card"><div class="card-ic">⚠️</div><div class="card-title">الوصية باجتناب البدع</div><div class="card-text">"إياكم ومحدثات الأمور فإنها ضلالة". الحفاظ على السنة ونبذ كل محدث في الدين.</div><span class="tag">عقيدة</span></div>
+    </div>
+  </div>
+
+  <!-- HUQUQ -->
+  <div class="spanel" id="unit4-huquq">
+    <div class="highlight">معاملة الصحابة للنبي ﷺ: قال علي: "كان والله أحب إلينا من أموالنا وأولادنا وآبائنا وأمهاتنا". وقال عروة: "ما رأيت ملكاً يعظمه أصحابه كما يعظم محمداً أصحابه".</div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-ic">💚</div>
+        <div class="card-title">١. الإيمان به ﷺ</div>
+        <div class="card-text">﴿فَآمِنُوا بِاللَّهِ وَرَسُولِهِ﴾. الإيمان به ركن لا يصح الإسلام بدونه، شرط في كل عمل.</div>
+        <span class="tag">فريضة</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">❤️</div>
+        <div class="card-title">٢. محبته ﷺ</div>
+        <div class="card-text">"لا يؤمن أحدكم حتى أكون أحب إليه من والده وولده والناس أجمعين". المحبة تقتضي الاتباع.</div>
+        <span class="tag">واجب</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">✅</div>
+        <div class="card-title">٣. طاعته ﷺ</div>
+        <div class="card-text">﴿مَن يُطِعِ الرَّسُولَ فَقَد أَطَاعَ اللَّه﴾. طاعته طاعة لله مباشرة.</div>
+        <span class="tag">واجب</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">📿</div>
+        <div class="card-title">٤. اتباع سنته</div>
+        <div class="card-text">﴿قُل إِن كُنتُم تُحِبُّونَ اللَّهَ فَاتَّبِعُونِي يُحبِبكُمُ اللَّه﴾. الاتباع برهان المحبة الحقيقية.</div>
+        <span class="tag">واجب</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">🌟</div>
+        <div class="card-title">٥. الصلاة والسلام عليه</div>
+        <div class="card-text">﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيهِ وَسَلِّمُوا تَسلِيمًا﴾</div>
+        <span class="tag">واجب</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">🛡️</div>
+        <div class="card-title">٦. نصرته والدفاع عن عرضه</div>
+        <div class="card-text">"من ذب عن عرض أخيه بالغيب كان حقاً على الله أن يعتقه من النار". الدفاع عن سمعته ﷺ واجب.</div>
+        <span class="tag">واجب</span>
+      </div>
+      <div class="card">
+        <div class="card-ic">👑</div>
+        <div class="card-title">٧. توقيره وتعظيمه</div>
+        <div class="card-text">﴿لَا تَجعَلُوا دُعَاءَ الرَّسُولِ بَينَكُم كَدُعَاءِ بَعضِكُم بَعضًا﴾. التأدب باسمه والاحترام الكامل.</div>
+        <span class="tag">واجب</span>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-top:1.5rem;">
+      <h4>ثمار الوفاء بحقوق النبي ﷺ</h4>
+      <ul>
+        <li>الفوز بشفاعته يوم القيامة</li>
+        <li>مرافقته في الجنة</li>
+        <li>نيل محبة الله</li>
+        <li>الفوز بالدرجات العلى</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- U4 QUIZ -->
+  <div class="spanel" id="unit4-u4-quiz">
+    <div id="sq-u4-wrap"></div>
+    <button class="sq-btn" onclick="startSQ('u4')">🎯 ابدأ اختبار الوحدة الرابعة</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     AYAT
+══════════════════════════════════════════ -->
+<div class="sec" id="ayat">
+  <div class="sec-hd">
+    <span class="sec-icon">📿</span>
+    <h2 class="sec-title">آيات وأحاديث من الكتاب</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="ayah-box"><div class="ayah-text">﴿وَمَا أَرسَلنَاكَ إِلَّا رَحمَةً لِّلعَالَمِين﴾</div><div class="ayah-src">الأنبياء: 107</div></div>
+  <div class="ayah-box gold"><div class="ayah-text">﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي وَرَضِيتُ لَكُمُ الإِسْلَامَ دِيناً﴾</div><div class="ayah-src">المائدة: 3</div></div>
+  <div class="ayah-box"><div class="ayah-text">﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيهِ وَسَلِّمُوا تَسلِيمًا﴾</div><div class="ayah-src">الأحزاب: 56</div></div>
+  <div class="ayah-box gold"><div class="ayah-text">﴿قُل إِن كُنتُم تُحِبُّونَ اللَّهَ فَاتَّبِعُونِي يُحبِبكُمُ اللَّهُ وَيَغفِر لَكُم ذُنُوبَكُم﴾</div><div class="ayah-src">آل عمران: 31</div></div>
+  <div class="ayah-box"><div class="ayah-text">﴿مَن يُطِعِ الرَّسُولَ فَقَد أَطَاعَ اللَّهَ﴾</div><div class="ayah-src">النساء: 80</div></div>
+
+  <h3 style="font-family:'Amiri',serif;color:var(--green);font-size:1.2rem;margin:2rem 0 1.2rem;">أحاديث من الكتاب</h3>
+  <div class="cards">
+    <div class="card"><div class="card-ic">🌟</div><div class="card-title">محبة النبي ﷺ</div><div class="card-text">"لا يؤمن أحدكم حتى أكون أحب إليه من والده وولده والناس أجمعين."</div><span class="tag">متفق عليه</span></div>
+    <div class="card"><div class="card-ic">🌟</div><div class="card-title">وصية الكتاب والسنة</div><div class="card-text">"تركت فيكم أمرين لن تضلوا ما تمسكتم بهما: كتاب الله وسنتي."</div><span class="tag">صحيح</span></div>
+    <div class="card"><div class="card-ic">🌟</div><div class="card-title">الأذى والصبر</div><div class="card-text">"ما أوذي نبي مثل ما أوذيت."</div><span class="tag">صحيح</span></div>
+    <div class="card"><div class="card-ic">🌟</div><div class="card-title">حب المعاذ</div><div class="card-text">قال لمعاذ: "والله إني لأحبك يا معاذ، فلا تدعن في دبر كل صلاة أن تقول: اللهم أعني على ذكرك وشكرك وحسن عبادتك."</div><span class="tag">صحيح</span></div>
+    <div class="card"><div class="card-ic">🌟</div><div class="card-title">الجار</div><div class="card-text">"ما زال جبريل يوصيني بالجار حتى ظننت أنه سيورثه."</div><span class="tag">متفق عليه</span></div>
+    <div class="card"><div class="card-ic">🌟</div><div class="card-title">الشفاعة</div><div class="card-text">"إني اختبأت دعوتي شفاعةً لأمتي يوم القيامة."</div><span class="tag">صحيح</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     COMPREHENSIVE QUIZ
+══════════════════════════════════════════ -->
+<div class="sec" id="quiz">
+  <div class="sec-hd">
+    <span class="sec-icon">🏆</span>
+    <h2 class="sec-title">الاختبار الشامل</h2>
+    <div class="divider"></div>
+    <p class="sec-desc">١٦ سؤالاً من جميع وحدات الكتاب</p>
+  </div>
+  <div class="quiz-wrap">
+    <div class="qprog-bg"><div class="qprog" id="qBar" style="width:6.25%"></div></div>
+    <div class="qcard" id="qCard">
+      <div class="qnum" id="qNum">سؤال ١ من ١٦</div>
+      <div class="qq" id="qQ"></div>
+      <div class="qopts" id="qOpts"></div>
+      <div class="qfb" id="qFb"></div>
+      <button class="qnext" id="qNext" onclick="nextQ()">السؤال التالي ←</button>
+    </div>
+    <div class="qresult" id="qResult">
+      <div class="res-emoji" id="rEmoji">🏆</div>
+      <span class="res-score" id="rScore"></span>
+      <div class="res-msg" id="rMsg"></div>
+      <button class="qrestart" onclick="restartQ()">🔄 إعادة الاختبار</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p style="font-family:'Amiri',serif;font-size:1rem;margin-bottom:.22rem;">التربية الإسلامية – دين 402 · النسخة الكاملة</p>
+  <p>مملكة البحرين · وزارة التربية والتعليم · المرحلة الثانوية</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-wrap" id="modal-wrap" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-inner">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- SQ MODAL -->
+<div class="sq-modal" id="sq-modal" onclick="if(event.target===this)closeSQ()">
+  <div class="sq-inner">
+    <button class="sq-close" onclick="closeSQ()">✕</button>
+    <div id="sq-content"></div>
+  </div>
+</div>
+
+<script>
+// NAV
+const navMap={unit1:0,unit2:1,unit3:2,unit4:3,ayat:4,quiz:5};
+function showSec(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  const s=document.getElementById(id);
+  if(s){s.classList.add('active');window.scrollTo({top:s.offsetTop-60,behavior:'smooth'});}
+  if(navMap[id]!==undefined)document.querySelectorAll('.nb')[navMap[id]].classList.add('active');
+  if(id==='quiz')initQ();
+}
+
+// SUB TABS
+function showTab(sec,tab){
+  document.querySelectorAll('#'+sec+' .spanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#'+sec+' .stab').forEach(t=>t.classList.remove('active'));
+  const p=document.getElementById(sec+'-'+tab);
+  if(p)p.classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ACCORDION
+function toggleAcc(btn){
+  const body=btn.nextElementSibling,isOpen=btn.classList.contains('open');
+  document.querySelectorAll('.acc-btn.open').forEach(b=>{b.classList.remove('open');b.nextElementSibling.classList.remove('open');});
+  if(!isOpen){btn.classList.add('open');body.classList.add('open');}
+}
+
+// MODAL DATA
+const modals={
+  'shamail-rahmah':{t:'رحمته ولطفه ﷺ',c:`<p>قال تعالى: ﴿وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ﴾. رحمته ﷺ شملت كل أنواع المخلوقات:</p><ul><li>مع النساء: الرفق بهن والوصية بهن</li><li>مع الأطفال: يحملهم ويصبر على أذاهم</li><li>مع الضعفاء: يتفقدهم ويرفع من شأنهم</li><li>مع الحيوان: "في كل كبد رطبة أجر"</li><li>مع الجماد: حنين الجذع إليه ﷺ</li></ul>`},
+  'shamail-karam':{t:'كرمه ونبل مشاعره ﷺ',c:`<p>كان يعطي عطاء من لا يخشى الفقر. جاءه رجل يسأل فأعطاه غنماً ملأت وادياً. وعطاؤه ليس مادياً فقط:</p><ul><li>يصرّح بحبه لمن يحب: "والله إني لأحبك يا معاذ"</li><li>يشجع ويثني: "نعم الرجل صهيب لو لم يخف الله لم يعصه"</li><li>يشاور ويعتد بآراء الآخرين</li><li>يعود المريض ويتبع الجنائز</li></ul>`},
+  'shamail-hikmah':{t:'حكمته ورويّته ﷺ',c:`<p>كان يزن تصرفاته في الحال والمآل. أبرز مثال: موقف الطائف.</p><p>عُرض عليه إطباق الجبلين على أهل الطائف وقد رموه بالحجارة، فقال: "لا، لعل الله أن يُخرج من أصلابهم من يعبده وحده". لم ينتقم بل دعا ورحم.</p><ul><li>في صلح الحديبية: قبل شروطاً بدت مجحفة لأنه رأى المآل</li><li>في أسرى بدر: شاور وأخذ بمشورة الأنسب</li><li>في تعامله مع المنافقين: تأليف القلوب بدل المواجهة</li></ul>`},
+  'qiyada-sidq':{t:'الصدق – صفة قيادية',c:`<p>قبل البعثة لقّب أهل مكة النبي ﷺ بـ"الأمين" وهو لقب يجمع الصدق والأمانة معاً. بنى دعوته على رصيد ثقة متراكم. حين بدأ يدعو قال: "أرأيتم لو أخبرتكم أن خيلاً بالوادي أكنتم مصدقيّ؟" قالوا: "نعم ما جربنا عليك كذباً".</p>`},
+  'qiyada-shajaa':{t:'الشجاعة – صفة قيادية',c:`<p>كان أشجع الناس. قال علي: "كنا إذا احمر البأس اتقينا برسول الله ﷺ". لم يفر من المعارك. في ليلة الفزع: سبق الناس وحيداً إلى الصوت على فرس أبي طلحة فوجد الأمر هيناً وقال: "لن تُراعوا" وعاد مطمئناً.</p>`},
+  'qiyada-tawadu':{t:'التواضع – صفة قيادية',c:`<p>مع عظمته ﷺ كان أشد الناس تواضعاً:</p><ul><li>يرقع ثوبه ويخصف نعله ويحلب شاته</li><li>قال: "إنما أنا ابن امرأة من قريش كانت تأكل القديد"</li><li>كان يجلس بين أصحابه كأحدهم حتى يسأل الغريب: أيكم محمد؟</li><li>يأكل مع الخادم ويجلس على الأرض</li></ul>`},
+  'qiyada-amanah':{t:'الأمانة – صفة قيادية',c:`<p>الأمانة مع الصدق أساسا القيادة النبوية. أدّى الأمانات لأهلها حتى في يوم الهجرة حين أمر علياً بردّها. قال تعالى: ﴿إِنَّ اللَّهَ يَأمُرُكُم أَن تُؤَدُّوا الأَمَانَاتِ إِلَى أَهلِهَا﴾. الأمانة عنده تشمل: الودائع، والعهود، والأسرار، والمسؤوليات.</p>`},
+  'qiyada-hikmah':{t:'الحكمة – صفة قيادية',c:`<p>الحكمة: وضع الأمور في مواضعها مع مراعاة الحال والمآل:</p><ul><li>في اليسر: يأخذ الأيسر دائماً</li><li>في الشدة: يصبر ويستمر بلا يأس</li><li>في التعامل: يضع كل شخص في موضعه المناسب</li><li>في الدعوة: يبدأ بالأهم ثم المهم</li></ul>`},
+};
+
+function openModal(id){
+  const d=modals[id];
+  if(!d)return;
+  document.getElementById('modal-content').innerHTML=`<h2>${d.t}</h2>${d.c}`;
+  document.getElementById('modal-wrap').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal-wrap').classList.remove('open');document.body.style.overflow='';}
+
+// SECTION QUIZZES
+const sqData={
+  u1:[
+    {q:'ما المقصود بالشمائل الخَلقية؟',opts:['أخلاق النبي','شكله وهيئته الجسدية','أحكام الفقه','دلائل النبوة'],a:1},
+    {q:'من أول المصادر التي تُعدّ مرجعاً للسيرة النبوية؟',opts:['كتب المغازي','كتب الحديث','القرآن الكريم','كتب التاريخ'],a:2},
+    {q:'ما خاصية "الواقعية" في السيرة النبوية؟',opts:['أن معظمها متواتر','عرضت الأحداث كما وقعت','أنها مفصلة وواضحة','أنها شاملة لكل جزئية'],a:1},
+    {q:'ما من بين الخصائص النبوية؟',opts:['فرض الحج عليه كل عام','إباحة الزواج بأكثر من أربع','تحليل الصدقة له','وجوب الصوم المضاعف'],a:1},
+    {q:'ما المثال على دلائل النبوة الحسية؟',opts:['القرآن الكريم','حنين الجذع','الهجرة النبوية','فتح مكة'],a:1},
+  ],
+  u2:[
+    {q:'كم زوجة تزوج النبي ﷺ؟',opts:['تسع','عشر','إحدى عشرة','اثنتا عشرة'],a:2},
+    {q:'من أم أولاد النبي ﷺ جميعاً إلا إبراهيم؟',opts:['عائشة','أم سلمة','خديجة','حفصة'],a:2},
+    {q:'ما قالت عائشة عن النبي ﷺ في بيته؟',opts:['كان يكثر من الصمت','كان في مهنة أهله','كان دائماً في المسجد','كان لا يتكلم في البيت'],a:1},
+    {q:'من سيد اليمامة الذي أسلم بعد أن أُسر ورحم بالنبي ﷺ؟',opts:['أبو سفيان','عكرمة','ثمامة بن أثال','خالد بن الوليد'],a:2},
+    {q:'في قصة الطائف، ماذا فعل النبي ﷺ حين عُرض عليه إهلاكهم؟',opts:['قبل الإهلاك','تردد ثم رفض','رفض ودعا لهم','طلب مهلة'],a:2},
+  ],
+  u3:[
+    {q:'ما مفهوم القيادة اصطلاحاً؟',opts:['السلطة على الناس','القدرة على التأثير وتوجيه الآخرين','الإمارة في الحرب','الخلافة الإسلامية'],a:1},
+    {q:'ما الأسلوب التعليمي الذي استخدمه النبي مع الشاب الذي استأذن في الزنا؟',opts:['الحوار','ضرب المثل','الإقناع العقلي','اللغز'],a:2},
+    {q:'من بعث إليه النبي ﷺ رسالته لملك البحرين؟',opts:['دحية الكلبي','حاطب بن أبي بلتعة','العلاء بن الحضرمي','أبو هريرة'],a:2},
+    {q:'ما الحديث الدال على تخفيف التكاليف عن الأمة؟',opts:['إني اختبأت دعوتي','ما خُيِّر بين أمرين إلا أخذ أيسرهما','تركت فيكم أمرين','الصلاة عماد الدين'],a:1},
+    {q:'ما قوله ﷺ عن حق الحيوان؟',opts:['في كل كبد رطبة أجر','الحيوان خلق للإنسان','لا أجر في الرفق بالحيوان','الحيوان كالإنسان في الحقوق'],a:0},
+  ],
+  u4:[
+    {q:'أين ابتدأ مرض النبي ﷺ؟',opts:['بيت عائشة','بيت ميمونة','بيت حفصة','بيت أم سلمة'],a:1},
+    {q:'ما آخر كلمات النبي ﷺ؟',opts:['الصلاة الصلاة','الأمة الأمة','الرفيق الأعلى','لا إله إلا الله'],a:2},
+    {q:'كم صحابياً حج مع النبي ﷺ في حجة الوداع؟',opts:['خمسون ألفاً','مائة ألف','مائة وعشرون ألفاً','سبعون ألفاً'],a:1},
+    {q:'ما وصية النبي ﷺ عند احتضاره؟',opts:['بالزكاة','بالصيام','بالصلاة والرقيق','بالحج'],a:2},
+    {q:'ما الآية الدالة على وجوب محبة النبي ﷺ وطاعته؟',opts:['إن الله يأمر بالعدل','قل إن كنتم تحبون الله فاتبعوني','وما أرسلناك إلا رحمة','الله ولي الذين آمنوا'],a:1},
+  ],
+};
+
+let sqCur=0,sqScore=0,sqAnswered=false,sqSection='';
+function startSQ(sec){
+  sqSection=sec;sqCur=0;sqScore=0;sqAnswered=false;
+  document.getElementById('sq-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderSQ();
+}
+function closeSQ(){document.getElementById('sq-modal').classList.remove('open');document.body.style.overflow='';}
+function renderSQ(){
+  const qs=sqData[sqSection];
+  if(sqCur>=qs.length){
+    const pct=Math.round((sqScore/qs.length)*100);
+    const lvl=Math.min(Math.floor(pct/25),4);
+    document.getElementById('sq-content').innerHTML=`
+      <div style="text-align:center;padding:1.5rem 0">
+        <div style="font-size:3.2rem">${['😔','🙂','😊','🌟','🏆'][lvl]}</div>
+        <span style="font-size:2.6rem;font-weight:900;color:var(--gold);display:block">${sqScore}/${qs.length}</span>
+        <div style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--green);margin:.35rem 0 1.2rem">${['استمر في الدراسة!','جيد! راجع مرة أخرى','جيد جداً!','ممتاز!','مثالي! ⭐'][lvl]}</div>
+        <button class="qrestart" onclick="startSQ('${sqSection}')">🔄 إعادة</button>
+        <button class="qrestart" style="background:var(--green);color:var(--cream);margin-right:.5rem" onclick="closeSQ()">إغلاق</button>
+      </div>`;
+    return;
+  }
+  const q=qs[sqCur];
+  document.getElementById('sq-content').innerHTML=`
+    <div style="font-size:.75rem;font-weight:700;color:var(--gold-d);margin-bottom:.65rem">سؤال ${sqCur+1} من ${qs.length}</div>
+    <div style="font-family:'Amiri',serif;font-size:1.22rem;color:var(--green);margin-bottom:1.4rem;line-height:1.5">${q.q}</div>
+    <div id="sq-opts" style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+      ${q.opts.map((o,i)=>`<button class="qopt" onclick="checkSQ(${i})">${o}</button>`).join('')}
+    </div>
+    <div class="qfb" id="sq-fb"></div>
+    <button class="qnext" id="sq-next" onclick="nextSQ()">التالي ←</button>`;
+  sqAnswered=false;
+}
+function checkSQ(i){
+  if(sqAnswered)return;sqAnswered=true;
+  const q=sqData[sqSection][sqCur];
+  const opts=document.querySelectorAll('#sq-opts .qopt');
+  opts.forEach(b=>b.disabled=true);
+  opts[q.a].classList.add('correct');
+  const fb=document.getElementById('sq-fb');
+  if(i===q.a){sqScore++;opts[i].classList.add('correct');fb.textContent='✅ صحيح! أحسنت!';fb.className='qfb show correct';}
+  else{opts[i].classList.add('wrong');fb.textContent=`❌ الصحيح: ${q.opts[q.a]}`;fb.className='qfb show wrong';}
+  document.getElementById('sq-next').classList.add('show');
+}
+function nextSQ(){sqCur++;renderSQ();}
+
+// MAIN QUIZ
+const allQ=[
+  {q:'ما المقصود بالسيرة النبوية اصطلاحاً؟',opts:['الحديث النبوي فقط','دراسة حياة النبي من الولادة للوفاة','تاريخ الإسلام العام','الغزوات والمعارك فقط'],a:1},
+  {q:'ما الخاصية التي تعني أن أحداث السيرة نُقلت بطرق موثوقة؟',opts:['الواقعية','الاستيعاب','الصحة والموثوقية','الوضوح'],a:2},
+  {q:'كم زوجة تزوج النبي ﷺ؟',opts:['تسع','عشر','إحدى عشرة','اثنتا عشرة'],a:2},
+  {q:'ماذا قالت عائشة عن حال النبي ﷺ في بيته؟',opts:['كان صامتاً دائماً','كان في مهنة أهله','كان يصلي طوال الليل','كان لا يجلس مع أهله'],a:1},
+  {q:'من سيد اليمامة الذي أسلم وقال "كان وجهك أبغض الوجوه إليّ ثم صار أحبّها"؟',opts:['أبو سفيان','عكرمة بن أبي جهل','ثمامة بن أثال','خالد بن الوليد'],a:2},
+  {q:'ما الأسلوب التعليمي الذي استخدمه النبي مع الشاب الذي استأذن في الزنا؟',opts:['الحوار','ضرب المثل','الإقناع العقلي','اللغز'],a:2},
+  {q:'إلى من بعث النبي ﷺ رسالته لملك البحرين؟',opts:['دحية الكلبي','حاطب بن أبي بلتعة','العلاء بن الحضرمي','معاذ بن جبل'],a:2},
+  {q:'أين ابتدأ مرض النبي ﷺ الأخير؟',opts:['بيت عائشة','بيت ميمونة','بيت حفصة','المسجد النبوي'],a:1},
+  {q:'ما آخر كلمات النبي ﷺ عند وفاته؟',opts:['الصلاة الصلاة','الأمة الأمة','الرفيق الأعلى','لا إله إلا الله'],a:2},
+  {q:'كم حضر مع النبي في حجة الوداع؟',opts:['خمسون ألفاً','مائة ألف','مائة وعشرون ألفاً','سبعون ألفاً'],a:1},
+  {q:'ما أول وصايا النبي ﷺ في مرضه الأخير؟',opts:['الزكاة','الصيام','الصلاة والرقيق','الحج'],a:2},
+  {q:'ما قوله ﷺ عن حق الحيوانات؟',opts:['في كل كبد رطبة أجر','الحيوان للإنسان','لا أجر في الرفق به','الحيوان كالإنسان'],a:0},
+  {q:'من أي مصادر السيرة التي عنيت بذكر معجزات النبي ﷺ؟',opts:['كتب الشمائل','كتب الخصائص','كتب الدلائل','كتب المغازي'],a:2},
+  {q:'ما الآية المتعلقة بإكمال الدين؟',opts:['وما أرسلناك إلا رحمة','اليوم أكملت لكم دينكم','قل إن كنتم تحبون الله','إن الله يأمر بالعدل'],a:1},
+  {q:'ما الوصية النبوية المتعلقة بالجار؟',opts:['أوصيكم بالأنصار','ما زال جبريل يوصيني بالجار حتى ظننت أنه سيورثه','استوصوا بالنساء خيراً','إخوانكم خولكم'],a:1},
+  {q:'ما خطبة أبي بكر لما سمع بوفاة النبي ﷺ؟',opts:['سنثأر لرسول الله','من كان يعبد محمداً فقد مات، ومن يعبد الله فإنه حي لا يموت','الله أكبر ومحمد لنا','اصبروا فالأمة باقية'],a:1},
+];
+let qCur=0,qScore=0,qAnswered=false;
+function initQ(){qCur=0;qScore=0;qAnswered=false;document.getElementById('qCard').style.display='block';document.getElementById('qResult').classList.remove('show');loadQ();}
+function loadQ(){
+  const q=allQ[qCur];
+  document.getElementById('qNum').textContent=`سؤال ${qCur+1} من ${allQ.length}`;
+  document.getElementById('qQ').textContent=q.q;
+  document.getElementById('qBar').style.width=`${((qCur+1)/allQ.length)*100}%`;
+  document.getElementById('qFb').className='qfb';
+  document.getElementById('qNext').classList.remove('show');
+  qAnswered=false;
+  const opts=document.getElementById('qOpts');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='qopt';b.textContent=o;b.onclick=()=>checkQ(i);opts.appendChild(b);
+  });
+}
+function checkQ(i){
+  if(qAnswered)return;qAnswered=true;
+  const q=allQ[qCur];
+  const opts=document.querySelectorAll('#qOpts .qopt');
+  opts.forEach(b=>b.disabled=true);
+  opts[q.a].classList.add('correct');
+  const fb=document.getElementById('qFb');
+  if(i===q.a){qScore++;opts[i].classList.add('correct');fb.textContent='✅ إجابة صحيحة! أحسنت!';fb.className='qfb show correct';}
+  else{opts[i].classList.add('wrong');fb.textContent=`❌ الإجابة الصحيحة: ${q.opts[q.a]}`;fb.className='qfb show wrong';}
+  document.getElementById('qNext').classList.add('show');
+}
+function nextQ(){qCur++;if(qCur>=allQ.length)showResult();else loadQ();}
+function showResult(){
+  document.getElementById('qCard').style.display='none';
+  const res=document.getElementById('qResult');res.classList.add('show');
+  const pct=Math.round((qScore/allQ.length)*100);
+  document.getElementById('rScore').textContent=`${qScore} / ${allQ.length}`;
+  const lvl=Math.min(Math.floor(pct/25),4);
+  document.getElementById('rEmoji').textContent=['😔','🙂','😊','🌟','🏆'][lvl];
+  document.getElementById('rMsg').textContent=['استمر في الدراسة، أنت قادر!','جيد! راجع الدروس مرة أخرى','جيد جداً! تقدم ملحوظ!','ممتاز! أداء رائع!','مثالي! أنت نجم الفصل! ⭐'][lvl];
+}
+function restartQ(){initQ();}
+
+showSec('unit1');
+</script>
+</body>
+</html>
